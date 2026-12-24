@@ -1,0 +1,23 @@
+name: Attendance Portal CI
+
+on:
+  push:
+    branches: ["*"]
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate config, security rules, and zero-library purity
+        run: node scripts/validate.mjs
+
+      - name: Run automated edge-case and timing budget tests
+        run: node --test tests/microEffectsEngine.test.mjs

@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registrar Ledger — Student Attendance Portal</title>
+    <meta
+      name="description"
+      content="High-density Student Attendance Portal engineered with zero external libraries, GPU-composited CSS3 micro-effects, safe DocumentFragment rendering, and 50,000-record client-side indexing."
+    />
+    <meta property="og:title" content="Registrar Ledger — Student Attendance Portal" />
+    <meta
+      property="og:description"
+      content="High-density Student Attendance Portal engineered with zero external libraries, GPU-composited CSS3 micro-effects, safe DocumentFragment rendering, and 50,000-record client-side indexing."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./css/tokens.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/micro-effects.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#records">Skip to attendance records</a>
+
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand-mark fx-focus" href="#records">Registrar Ledger</a>
+
+        <nav class="topbar-nav" aria-label="Primary navigation">
+          <a class="fx-nav-link fx-focus is-active" href="#records">Records</a>
+          <a class="fx-nav-link fx-focus" href="#summary">Summary</a>
+          <a class="fx-nav-link fx-focus" href="#motion">Motion Controls</a>
+          <a class="fx-nav-link fx-focus" href="#benchmarks">Benchmarks</a>
+        </nav>
+
+        <div class="topbar-cta">
+          <button
+            id="export-csv-btn"
+            class="btn btn-primary fx-hover-lift fx-press fx-focus"
+            type="button"
+          >
+            Export CSV
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="page-header" aria-labelledby="page-title">
+        <div>
+          <h1 id="page-title" class="page-title">Student Attendance Portal</h1>
+          <p class="page-subtitle">
+            Search, filter, sort, and audit 50,000 deterministic attendance records using pure HTML5,
+            GPU-composited CSS3 micro-effects, and safe DocumentFragment rendering.
+          </p>
+          <p id="header-meta-summary" class="page-meta-inline tabular">
+            Loading dataset configuration...
+          </p>
+        </div>
+
+        <div class="workspace-prefs">
+          <button
+            id="motion-toggle-btn"
+            class="btn btn-secondary btn-sm fx-hover-lift fx-press fx-focus"
+            type="button"
+            aria-pressed="false"
+          >
+            Motion: System
+          </button>
+          <button
+            id="theme-toggle-btn"
+            class="btn btn-secondary btn-sm fx-hover-lift fx-press fx-focus"
+            type="button"
+          >
+            Dark theme
+          </button>
+        </div>
+      </section>
+
+      <section class="summary-strip" aria-label="Dataset summary metrics">
+        <div class="metric-cell">
+          <span class="metric-label">Total records</span>
+          <span id="metric-total" class="metric-value mono">0</span>
+          <span class="metric-note">Deterministic seeded ledger</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Filtered match</span>
+          <span id="metric-filtered" class="metric-value mono">0</span>
+          <span id="metric-filtered-note" class="metric-note tabular">0.0% of dataset</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Present rate</span>
+          <span id="metric-present" class="metric-value mono">0.0%</span>
+          <span id="metric-present-note" class="metric-note tabular">0 present in view</span>
+        </div>
+        <div class="metric-cell">
+          <span class="metric-label">Query time</span>
+          <span id="metric-query-time" class="metric-value mono">0.0 ms</span>
+          <span id="metric-query-note" class="metric-note">Filter + sort + paginate</span>
+        </div>
+      </section>
+
+      <section id="records" class="section-block" aria-labelledby="records-heading">
+        <div class="section-heading-row">
+          <h2 id="records-heading" class="section-title">Attendance records</h2>
+          <p class="section-desc">
+            Select any row to inspect details or update status. Press / to focus search.
+          </p>
+        </div>
+
+        <div class="sheet">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-wrap">
+                <label class="sr-only" for="search-input">Search attendance records</label>
+                <input
+                  id="search-input"
+                  class="search-input fx-focus"
+                  type="text"
+                  autocomplete="off"
+                  spellcheck="false"
+                  placeholder="Search ID, student, course, room, or date..."
+                  aria-describedby="validation-text"
+                />
+                <button
+                  id="search-clear"
+                  class="search-clear fx-focus fx-press"
+                  type="button"
+                  aria-label="Clear search query"
+                  hidden
+                >
+                  &times;
+                </button>
+              </div>
+
+              <label class="sr-only" for="department-select">Filter by department</label>
+              <select
+                id="department-select"
+                class="select-control fx-focus"
+                aria-label="Filter by department"
+              >
+                <option value="All">All departments</option>
+              </select>
+
+              <div
+                id="status-segmented"
+                class="segmented"
+                role="group"
+                aria-label="Filter by attendance status"
+              >
+                <span id="segment-indicator" class="segment-indicator" aria-hidden="true"></span>
+                <button class="segment-btn fx-focus" type="button" data-status="All" aria-pressed="true">All</button>
+                <button class="segment-btn fx-focus" type="button" data-status="Present" aria-pressed="false">Present</button>
+                <button class="segment-btn fx-focus" type="button" data-status="Absent" aria-pressed="false">Absent</button>
+                <button class="segment-btn fx-focus" type="button" data-status="Late" aria-pressed="false">Late</button>
+                <button class="segment-btn fx-focus" type="button" data-status="Excused" aria-pressed="false">Excused</button>
+              </div>
+            </div>
+
+            <div class="toolbar-right">
+              <label class="sr-only" for="page-size-select">Rows per page</label>
+              <select
+                id="page-size-select"
+                class="select-control fx-focus"
+                aria-label="Rows per page"
+              ></select>
+              <button
+                id="reset-filters-btn"
+                class="btn btn-subtle btn-sm fx-hover-lift fx-press fx-focus"
+                type="button"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div id="validation-line" class="validation-line" data-tone="neutral" aria-live="polite">
+            <span id="validation-text">Loading attendance index...</span>
+            <span id="validation-count" class="mono">0/120 chars</span>
+          </div>
+
+          <div id="table-wrap" class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th data-sort-key="studentId" aria-sort="none">
+                    <button class="th-sort-btn fx-focus" type="button">
+                      Student ID <span class="sort-indicator" aria-hidden="true">&#9650;</span>
+                    </button>
+                  </th>
+                  <th data-sort-key="studentName" aria-sort="none">
+                    <button class="th-sort-btn fx-focus" type="button">
+                      Student <span class="sort-indicator" aria-hidden="true">&#9650;</span>
+                    </button>
+                  </th>
+                  <th data-sort-key="department" aria-sort="none">
+                    <button class="th-sort-btn fx-focus" type="button">
+                      Department <span class="sort-indicator" aria-hidden="true">&#9650;</span>
+                    </button>
+                  </th>
+                  <th data-sort-key="courseCode" aria-sort="none">
+                    <button class="th-sort-btn fx-focus" type="button">
+                      Course <span class="sort-indicator" aria-hidden="true">&#9650;</span>
+                    </button>
+                  </th>
+                  <th data-sort-key="date" aria-sort="descending">
+                    <button class="th-sort-btn fx-focus" type="button">
+                      Date <span class="sort-indicator" aria-hidden="true">&#9650;</span>
+                    </button>
+                  </th>
+                  <th data-sort-key="status" aria-sort="none">
+                    <button class="th-sort-btn fx-focus" type="button">
+                      Status <span class="sort-indicator" aria-hidden="true">&#9650;</span>
+                    </button>
+                  </th>
+                  <th data-sort-key="attendanceRate" class="is-numeric" aria-sort="none">
+                    <button class="th-sort-btn fx-focus" type="button">
+                      Rate <span class="sort-indicator" aria-hidden="true">&#9650;</span>
+                    </button>
+                  </th>
+                </tr>
+              </thead>
+              <tbody id="attendance-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <h3 class="empty-title">No matching attendance records</h3>
+            <p class="empty-desc">
+              Try widening your search query, selecting a different department, or resetting all filters.
+            </p>
+            <button
+              id="empty-reset-btn"
+              class="btn btn-primary fx-hover-lift fx-press fx-focus"
+              type="button"
+            >
+              Reset filters
+            </button>
+          </div>
+
+          <div class="pagination-bar">
+            <span id="pagination-meta" class="pagination-meta tabular">Showing 0 records</span>
+            <div class="pagination-controls">
+              <button
+                id="page-first-btn"
+                class="btn btn-secondary btn-sm fx-press fx-focus"
+                type="button"
+                aria-label="First page"
+              >
+                First
+              </button>
+              <button
+                id="page-prev-btn"
+                class="btn btn-secondary btn-sm fx-press fx-focus"
+                type="button"
+                aria-label="Previous page"
+              >
+                Previous
+              </button>
+              <form id="page-jump-form" class="page-jump-form">
+                <label class="sr-only" for="page-jump-input">Jump to page number</label>
+                <input
+                  id="page-jump-input"
+                  class="page-jump-input mono fx-focus"
+                  type="number"
+                  min="1"
+                  value="1"
+                />
+                <span id="page-total-label" class="page-jump-label tabular">of 1</span>
+              </form>
+              <button
+                id="page-next-btn"
+                class="btn btn-secondary btn-sm fx-press fx-focus"
+                type="button"
+                aria-label="Next page"
+              >
+                Next
+              </button>
+              <button
+                id="page-last-btn"
+                class="btn btn-secondary btn-sm fx-press fx-focus"
+                type="button"
+                aria-label="Last page"
+              >
+                Last
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="summary" class="section-block" aria-labelledby="summary-heading">
+        <div class="section-heading-row">
+          <h2 id="summary-heading" class="section-title">Attendance distribution</h2>
+          <p class="section-desc">
+            Bars animate strictly via GPU scaleX transforms as filters or records change.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="sheet">
+            <div class="panel-header">
+              <h3 class="panel-title">Status breakdown</h3>
+              <p class="panel-subtitle">Current search and department slice</p>
+            </div>
+            <div class="panel-body">
+              <div id="status-breakdown" class="meter-list"></div>
+            </div>
+          </div>
+
+          <div class="sheet">
+            <div class="panel-header">
+              <h3 class="panel-title">Top departments</h3>
+              <p class="panel-subtitle">Present rate across all loaded records</p>
+            </div>
+            <div class="panel-body">
+              <div id="dept-breakdown" class="meter-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="motion" class="section-block" aria-labelledby="motion-heading">
+        <div class="section-heading-row">
+          <h2 id="motion-heading" class="section-title">Motion & toast controls</h2>
+          <p class="section-desc">
+            Preview shimmer skeletons, GPU-composited toast queues, and reduced-motion behavior.
+          </p>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="sheet">
+            <div class="panel-header">
+              <h3 class="panel-title">Micro-effect previews</h3>
+              <p class="panel-subtitle">Hover a toast panel to pause its scaleX progress bar</p>
+            </div>
+            <div class="panel-body">
+              <div class="control-grid">
+                <button
+                  id="replay-skeleton-btn"
+                  class="btn btn-secondary btn-sm fx-hover-lift fx-press fx-focus"
+                  type="button"
+                >
+                  Replay skeleton
+                </button>
+                <button
+                  id="motion-mode-btn"
+                  class="btn btn-secondary btn-sm fx-hover-lift fx-press fx-focus"
+                  type="button"
+                  aria-pressed="false"
+                >
+                  Motion: System
+                </button>
+                <button
+                  id="toast-info-btn"
+                  class="btn btn-secondary btn-sm fx-hover-lift fx-press fx-focus"
+                  type="button"
+                >
+                  Info toast
+                </button>
+                <button
+                  id="toast-success-btn"
+                  class="btn btn-secondary btn-sm fx-hover-lift fx-press fx-focus"
+                  type="button"
+                >
+                  Success toast
+                </button>
+                <button
+                  id="toast-warn-btn"
+                  class="btn btn-secondary btn-sm fx-hover-lift fx-press fx-focus"
+                  type="button"
+                >
+                  Warning toast
+                </button>
+                <button
+                  id="toast-error-btn"
+                  class="btn btn-secondary btn-sm fx-hover-lift fx-press fx-focus"
+                  type="button"
+                >
+                  Error toast
+                </button>
+                <button
+                  id="toast-flood-btn"
+                  class="btn btn-subtle btn-sm fx-hover-lift fx-press fx-focus"
+                  type="button"
+                >
+                  Test queue cap
+                </button>
+                <button
+                  id="toast-clear-btn"
+                  class="btn btn-ghost btn-sm fx-focus"
+                  type="button"
+                >
+                  Clear toasts
+                </button>
+              </div>
+              <dl id="config-summary" class="config-dl"></dl>
+            </div>
+          </div>
+
+          <div id="benchmarks" class="sheet">
+            <div class="panel-header panel-header-split">
+              <div>
+                <h3 class="panel-title">Measured timings</h3>
+                <p class="panel-subtitle">Live performance.now() telemetry vs config budgets</p>
+              </div>
+              <button
+                id="rebenchmark-btn"
+                class="btn btn-secondary btn-sm fx-hover-lift fx-press fx-focus"
+                type="button"
+              >
+                Re-run seed
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table class="timing-table">
+                <thead>
+                  <tr>
+                    <th>Stage</th>
+                    <th class="is-numeric">Measured</th>
+                    <th class="is-numeric">Budget</th>
+                    <th class="is-numeric">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="timing-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>Registrar Ledger · Student Attendance Portal</span>
+        <span>Pure HTML5, CSS3 & ES2022+ · Zero external libraries</span>
+      </div>
+    </footer>
+
+    <div id="drawer-backdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      id="drawer-panel"
+      class="drawer-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      aria-hidden="true"
+    >
+      <div class="drawer-header">
+        <div>
+          <h2 id="drawer-title" class="drawer-title">Record details</h2>
+          <p id="drawer-subtitle" class="drawer-subtitle mono"></p>
+        </div>
+        <button
+          id="drawer-close-btn"
+          class="btn btn-ghost btn-sm fx-focus fx-press"
+          type="button"
+          aria-label="Close record details"
+        >
+          Close
+        </button>
+      </div>
+      <div class="drawer-body">
+        <dl id="drawer-details" class="detail-list"></dl>
+      </div>
+      <div id="drawer-status-actions" class="drawer-footer"></div>
+    </aside>
+
+    <div id="toast-viewport" class="toast-viewport" aria-label="Notifications"></div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

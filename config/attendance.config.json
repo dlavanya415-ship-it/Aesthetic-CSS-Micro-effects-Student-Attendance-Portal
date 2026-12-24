@@ -1,0 +1,16 @@
+{
+  "datasetSize": 50000,
+  "defaultPageSize": 25,
+  "maxPageSize": 100,
+  "allowedPageSizes": [10, 25, 50, 100],
+  "maxQueryLength": 120,
+  "debounceMs": 180,
+  "toastDurationMs": 4200,
+  "maxVisibleToasts": 4,
+  "skeletonDelayMs": 180,
+  "budgets": {
+    "seedMs": 600,
+    "filterMs": 180,
+    "renderMs": 80
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Registrar Ledger — Student Attendance Portal",
+  "description": "High-density Student Attendance Portal engineered with zero external libraries, GPU-composited CSS3 micro-effects, safe DocumentFragment rendering, and 50,000-record client-side indexing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,174 @@
+/* Design Tokens — Registrar Ledger Student Attendance Portal
+ * Cool neutral slate system obeying 60-30-10 color distribution.
+ * Zero external font CDNs; crisp native humanist & monospace stacks.
+ */
+
+:root {
+  /* 60% Dominant Neutral Canvas */
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #eef1f5;
+  --bg-surface-hover: #f3f5f8;
+  --bg-surface-selected: #edf1f8;
+  --bg-header: rgba(255, 255, 255, 0.9);
+  --bg-backdrop: rgba(15, 23, 42, 0.36);
+
+  /* 30% Structural Surfaces & Typography */
+  --text-primary: #111827;
+  --text-secondary: #475467;
+  --text-muted: #667085;
+  --text-inverse: #ffffff;
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --border-focus: #26468c;
+
+  /* 10% Accent Budget */
+  --accent: #26468c;
+  --accent-hover: #1d366d;
+  --accent-soft: rgba(38, 70, 140, 0.09);
+  --accent-ring: rgba(38, 70, 140, 0.28);
+
+  /* Semantic Data States (always paired with explicit text labels) */
+  --status-present: #136f45;
+  --status-present-soft: rgba(19, 111, 69, 0.1);
+  --status-absent: #b4232d;
+  --status-absent-soft: rgba(180, 35, 45, 0.1);
+  --status-late: #9a5b08;
+  --status-late-soft: rgba(154, 91, 8, 0.11);
+  --status-excused: #3b4e6e;
+  --status-excused-soft: rgba(59, 78, 110, 0.1);
+
+  /* Typography */
+  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", "Cascadia Code", "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, ui-monospace, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-md: 0.9375rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  /* Spacing & Layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --container-max: 1320px;
+  --topbar-height: 60px;
+  --row-height: 42px;
+
+  /* Radii (inner = outer - padding) */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Single-level Elevation Shadows */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.14);
+
+  /* Shimmer gradient stops */
+  --skeleton-base: #e7ebf0;
+  --skeleton-highlight: #f5f7fa;
+
+  /* Motion Curves & Budgets (compositor-only properties) */
+  --ease-out-quint: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-press: 90ms;
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 320ms;
+  --toast-duration: 4200ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-canvas: #0c1016;
+    --bg-surface: #131922;
+    --bg-surface-muted: #1a222e;
+    --bg-surface-hover: #1d2633;
+    --bg-surface-selected: #1b2840;
+    --bg-header: rgba(19, 25, 34, 0.92);
+    --bg-backdrop: rgba(2, 6, 14, 0.62);
+
+    --text-primary: #eef2f6;
+    --text-secondary: #b0bac7;
+    --text-muted: #8492a6;
+    --text-inverse: #0c1016;
+
+    --border-subtle: rgba(226, 232, 240, 0.09);
+    --border-strong: rgba(226, 232, 240, 0.18);
+    --border-focus: #7da2f0;
+
+    --accent: #7da2f0;
+    --accent-hover: #9bb8f5;
+    --accent-soft: rgba(125, 162, 240, 0.14);
+    --accent-ring: rgba(125, 162, 240, 0.36);
+
+    --status-present: #5bd294;
+    --status-present-soft: rgba(91, 210, 148, 0.14);
+    --status-absent: #f47c83;
+    --status-absent-soft: rgba(244, 124, 131, 0.14);
+    --status-late: #f5be63;
+    --status-late-soft: rgba(245, 190, 99, 0.14);
+    --status-excused: #9dc0f5;
+    --status-excused-soft: rgba(157, 192, 245, 0.14);
+
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+    --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.38);
+    --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.56);
+
+    --skeleton-base: #1f2937;
+    --skeleton-highlight: #2a3647;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #0c1016;
+  --bg-surface: #131922;
+  --bg-surface-muted: #1a222e;
+  --bg-surface-hover: #1d2633;
+  --bg-surface-selected: #1b2840;
+  --bg-header: rgba(19, 25, 34, 0.92);
+  --bg-backdrop: rgba(2, 6, 14, 0.62);
+
+  --text-primary: #eef2f6;
+  --text-secondary: #b0bac7;
+  --text-muted: #8492a6;
+  --text-inverse: #0c1016;
+
+  --border-subtle: rgba(226, 232, 240, 0.09);
+  --border-strong: rgba(226, 232, 240, 0.18);
+  --border-focus: #7da2f0;
+
+  --accent: #7da2f0;
+  --accent-hover: #9bb8f5;
+  --accent-soft: rgba(125, 162, 240, 0.14);
+  --accent-ring: rgba(125, 162, 240, 0.36);
+
+  --status-present: #5bd294;
+  --status-present-soft: rgba(91, 210, 148, 0.14);
+  --status-absent: #f47c83;
+  --status-absent-soft: rgba(244, 124, 131, 0.14);
+  --status-late: #f5be63;
+  --status-late-soft: rgba(245, 190, 99, 0.14);
+  --status-excused: #9dc0f5;
+  --status-excused-soft: rgba(157, 192, 245, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.56);
+
+  --skeleton-base: #1f2937;
+  --skeleton-highlight: #2a3647;
+}

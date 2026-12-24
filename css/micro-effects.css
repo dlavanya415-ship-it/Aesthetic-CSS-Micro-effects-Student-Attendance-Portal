@@ -1,0 +1,509 @@
+/* Level 22 Aesthetic CSS3 Micro-Effects
+ * Strictly GPU-composited properties only: transform, opacity.
+ * Full prefers-reduced-motion: reduce and [data-motion="reduced"] compliance.
+ */
+
+/* 1. Modular Focus Ring (:focus-visible only) */
+.fx-focus:focus {
+  outline: none;
+}
+
+.fx-focus:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--accent-ring);
+}
+
+/* 2. Hover Lift (compositor transform + shadow opacity pseudo-layer) */
+.fx-hover-lift {
+  position: relative;
+  transition:
+    transform var(--duration-fast) var(--ease-out-quint),
+    background-color var(--duration-fast) var(--ease-out-quint),
+    border-color var(--duration-fast) var(--ease-out-quint),
+    color var(--duration-fast) var(--ease-out-quint);
+  will-change: transform;
+}
+
+.fx-hover-lift::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-fast) var(--ease-out-quint);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-hover-lift:hover:not(:disabled) {
+    transform: translate3d(0, -1.5px, 0);
+  }
+
+  .fx-hover-lift:hover:not(:disabled)::after {
+    opacity: 1;
+  }
+}
+
+/* 3. Tactile Press State */
+.fx-press {
+  transition:
+    transform var(--duration-press) var(--ease-out-quint),
+    background-color var(--duration-fast) var(--ease-out-quint),
+    border-color var(--duration-fast) var(--ease-out-quint);
+}
+
+.fx-press:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0) scale(0.98);
+}
+
+/* 4. Sliding Segmented Filter Indicator */
+.segment-indicator {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: 1px;
+  border-radius: var(--radius-xs);
+  background-color: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+  transform-origin: left center;
+  transform: translate3d(var(--seg-x, 3px), 0, 0) scaleX(var(--seg-w, 48));
+  transition: transform var(--duration-base) var(--ease-out-quint);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 5. Sort Column Chevron Rotation */
+.sort-indicator {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.7rem;
+  opacity: 0.35;
+  transform: translate3d(0, -0.5px, 0) rotate(0deg);
+  transition:
+    transform var(--duration-fast) var(--ease-out-quint),
+    opacity var(--duration-fast) var(--ease-out-quint);
+}
+
+th[aria-sort="ascending"] .sort-indicator {
+  opacity: 1;
+  color: var(--accent);
+  transform: translate3d(0, -0.5px, 0) rotate(0deg);
+}
+
+th[aria-sort="descending"] .sort-indicator {
+  opacity: 1;
+  color: var(--accent);
+  transform: translate3d(0, -0.5px, 0) rotate(180deg);
+}
+
+/* 6. Nav Link Sliding Hairline Underline */
+.fx-nav-link {
+  position: relative;
+}
+
+.fx-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duration-fast) var(--ease-out-quint);
+}
+
+.fx-nav-link:hover::after,
+.fx-nav-link:focus-visible::after,
+.fx-nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+/* 7. Table Row Micro-Interactions (highlight + gentle enter) */
+.fx-row {
+  position: relative;
+  transition:
+    background-color var(--duration-fast) var(--ease-out-quint),
+    opacity var(--duration-base) var(--ease-out-quint),
+    transform var(--duration-base) var(--ease-out-quint);
+}
+
+@keyframes row-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fx-row-enter {
+  animation: row-enter var(--duration-base) var(--ease-out-quint) both;
+  animation-delay: calc(var(--row-index, 0) * 14ms);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fx-row:hover {
+    background-color: var(--bg-surface-hover);
+  }
+}
+
+.fx-row.is-selected {
+  background-color: var(--bg-surface-selected);
+}
+
+.fx-row:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: -2px;
+  background-color: var(--bg-surface-selected);
+}
+
+/* 8. GPU-Composited Shimmer Skeleton Loader */
+.skeleton-bar {
+  position: relative;
+  display: block;
+  height: 12px;
+  border-radius: var(--radius-xs);
+  background-color: var(--skeleton-base);
+  overflow: hidden;
+}
+
+.skeleton-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--skeleton-highlight) 48%,
+    transparent 100%
+  );
+  transform: translate3d(-100%, 0, 0);
+  animation: shimmer-sweep 1.25s var(--ease-in-out) infinite;
+  will-change: transform;
+}
+
+@keyframes shimmer-sweep {
+  from {
+    transform: translate3d(-100%, 0, 0);
+  }
+  to {
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+/* 9. Input Validation Micro-Shake (triggered on rejected oversized/invalid input) */
+@keyframes input-shake {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-4px, 0, 0);
+  }
+  40% {
+    transform: translate3d(4px, 0, 0);
+  }
+  60% {
+    transform: translate3d(-3px, 0, 0);
+  }
+  80% {
+    transform: translate3d(2px, 0, 0);
+  }
+}
+
+.fx-shake {
+  animation: input-shake 280ms var(--ease-out-quint);
+}
+
+/* 10. Summary Distribution Micro-Bars (scaleX compositor animation) */
+.meter-fill {
+  height: 100%;
+  width: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  transform: scaleX(var(--meter-scale, 0));
+  transition: transform var(--duration-slow) var(--ease-out-quint);
+  will-change: transform;
+}
+
+/* 11. GPU-Composited Toast Animation Panels */
+.toast-viewport {
+  position: fixed;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 120;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: var(--space-3);
+  width: min(370px, calc(100vw - 2rem));
+  pointer-events: none;
+}
+
+.toast-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4) calc(var(--space-3) + 3px);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  pointer-events: auto;
+  transform: translate3d(0, 14px, 0) scale(0.97);
+  opacity: 0;
+  transition:
+    transform var(--duration-base) var(--ease-out-quint),
+    opacity var(--duration-base) var(--ease-out-quint);
+  will-change: transform, opacity;
+}
+
+.toast-panel.is-visible {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+}
+
+.toast-panel.is-leaving {
+  transform: translate3d(18px, 0, 0) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .toast-panel.is-visible:hover {
+    transform: translate3d(0, -2px, 0) scale(1);
+  }
+}
+
+.toast-title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.toast-message {
+  grid-column: 1 / 2;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.toast-kind {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 2px;
+}
+
+.toast-panel[data-variant="success"] .toast-kind,
+.toast-panel[data-variant="success"] .toast-progress-bar {
+  color: var(--status-present);
+}
+.toast-panel[data-variant="success"] .toast-progress-bar {
+  background-color: var(--status-present);
+}
+
+.toast-panel[data-variant="info"] .toast-kind {
+  color: var(--accent);
+}
+.toast-panel[data-variant="info"] .toast-progress-bar {
+  background-color: var(--accent);
+}
+
+.toast-panel[data-variant="warning"] .toast-kind {
+  color: var(--status-late);
+}
+.toast-panel[data-variant="warning"] .toast-progress-bar {
+  background-color: var(--status-late);
+}
+
+.toast-panel[data-variant="error"] .toast-kind {
+  color: var(--status-absent);
+}
+.toast-panel[data-variant="error"] .toast-progress-bar {
+  background-color: var(--status-absent);
+}
+
+.toast-close {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  border-radius: var(--radius-xs);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.toast-close:hover {
+  background-color: var(--bg-surface-muted);
+  color: var(--text-primary);
+}
+
+.toast-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: var(--bg-surface-muted);
+}
+
+.toast-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(1);
+  animation: toast-countdown var(--toast-duration, 4200ms) linear forwards;
+  will-change: transform;
+}
+
+.toast-panel:hover .toast-progress-bar,
+.toast-panel:focus-within .toast-progress-bar {
+  animation-play-state: paused;
+}
+
+@keyframes toast-countdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* 12. Slide-Over Detail Drawer */
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--bg-backdrop);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out-quint);
+}
+
+.drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.drawer-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  width: min(440px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+  transform: translate3d(100%, 0, 0);
+  transition: transform var(--duration-slow) var(--ease-out-quint);
+  will-change: transform;
+}
+
+.drawer-panel.is-open {
+  transform: translate3d(0, 0, 0);
+}
+
+/* 13. Full Reduced Motion Compliance (OS preference + manual preview) */
+@media (prefers-reduced-motion: reduce) {
+  .fx-hover-lift,
+  .fx-hover-lift::after,
+  .fx-press,
+  .segment-indicator,
+  .sort-indicator,
+  .fx-nav-link::after,
+  .fx-row,
+  .meter-fill,
+  .toast-panel,
+  .drawer-backdrop,
+  .drawer-panel {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .fx-row-enter,
+  .fx-shake {
+    animation: none !important;
+  }
+
+  .skeleton-bar::after {
+    animation: none !important;
+    transform: none !important;
+    opacity: 0 !important;
+  }
+
+  .fx-hover-lift:hover:not(:disabled),
+  .fx-press:active:not(:disabled),
+  .toast-panel.is-visible:hover {
+    transform: none !important;
+  }
+
+  .toast-panel {
+    transform: none;
+  }
+}
+
+:root[data-motion="reduced"] .fx-hover-lift,
+:root[data-motion="reduced"] .fx-hover-lift::after,
+:root[data-motion="reduced"] .fx-press,
+:root[data-motion="reduced"] .segment-indicator,
+:root[data-motion="reduced"] .sort-indicator,
+:root[data-motion="reduced"] .fx-nav-link::after,
+:root[data-motion="reduced"] .fx-row,
+:root[data-motion="reduced"] .meter-fill,
+:root[data-motion="reduced"] .toast-panel,
+:root[data-motion="reduced"] .drawer-backdrop,
+:root[data-motion="reduced"] .drawer-panel {
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+}
+
+:root[data-motion="reduced"] .fx-row-enter,
+:root[data-motion="reduced"] .fx-shake {
+  animation: none !important;
+}
+
+:root[data-motion="reduced"] .skeleton-bar::after {
+  animation: none !important;
+  transform: none !important;
+  opacity: 0 !important;
+}
+
+:root[data-motion="reduced"] .fx-hover-lift:hover:not(:disabled),
+:root[data-motion="reduced"] .fx-press:active:not(:disabled),
+:root[data-motion="reduced"] .toast-panel.is-visible:hover {
+  transform: none !important;
+}
+
+:root[data-motion="reduced"] .toast-panel {
+  transform: none;
+}
+
+@media (max-width: 640px) {
+  .toast-viewport {
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+    width: auto;
+  }
+}
